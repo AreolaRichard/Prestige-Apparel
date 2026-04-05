@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Apparel | Premium Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <header>
+        <nav class="container">
+            <div class="logo" onclick="showPage('home')">PRESTIGE APPAREL</div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search color or brand..." onkeyup="handleSearch()">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">HOME</a></li>
+                <li class="dropdown">
+                    <a href="#">SHIRTS</a>
+                    <div class="dropdown-content">
+                        <span onclick="showSubCategory('Shirts', 'Plain')">PLAIN</span>
+                        <span onclick="showSubCategory('Shirts', 'Striped')">STRIPED</span>
+                        <span onclick="showSubCategory('Shirts', 'Checked')">CHECKED</span>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showPage('Children')">KIDS</a></li>
+                <li><a href="#" onclick="showPage('Ties')">TIES</a></li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home-page" class="page">
+        <section class="hero">
+            <h1>ELEVATE YOUR STYLE</h1>
+            <p>Premium Quality Executive Apparel</p>
+            <div class="hero-btns">
+                <button class="outline-btn" onclick="showSubCategory('Shirts', 'Plain')">SHOP PLAIN</button>
+                <button class="outline-btn" onclick="showSubCategory('Shirts', 'Striped')">SHOP STRIPED</button>
+                <button class="outline-btn" onclick="showSubCategory('Shirts', 'Checked')">SHOP CHECKED</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="shop-page" class="page hidden">
+        <div class="container">
+            <h2 id="category-title" class="page-title">OUR COLLECTION</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="hidden">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Your Order</h3>
+                <span class="close-x" onclick="toggleCart()">&times;</span>
+            </div>
+            
+            <div id="cart-items"></div>
+            
+            <div class="cart-footer">
+                <div style="margin-top: 10px; border-top: 1px solid #333; padding-top: 15px; margin-bottom: 15px;">
+                    <label style="color: #b7905d; font-size: 0.75rem; display: block; margin-bottom: 5px; text-align: left; letter-spacing: 1px;">CUSTOMER NAME</label>
+                    <input type="text" id="customer-name" placeholder="Enter your full name" 
+                           style="width: 100%; padding: 12px; background: #2d3748; color: white; border: 1px solid #444; border-radius: 4px; font-family: 'Montserrat', sans-serif;">
+                </div>
+
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="total-price">#0</span>
+                </div>
+                
+                <button class="outline-btn" style="width: 100%; margin-bottom: 10px; border-color: #555; color: #ccc;" onclick="toggleCart()">CONTINUE SHOPPING</button>
+                
+                <button class="whatsapp-btn" style="width: 100%; background: #25d366; color: white; border: none; padding: 14px; cursor: pointer; font-weight: 600; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="sendOrder()">
+                    SEND ORDER VIA WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</body>
+</html>
